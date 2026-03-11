@@ -1,0 +1,141 @@
+.skills { background: var(--bg); }
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.skills__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  transition: all var(--ease);
+}
+.skills__card:hover {
+  border-color: color-mix(in srgb, var(--cat-color) 30%, transparent);
+  background: var(--bg-hover);
+}
+
+.skills__cat-header {
+  margin-bottom: 16px;
+}
+.skills__cat-name {
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.skills__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.skills__tag {
+  padding: 4px 11px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--text-2);
+  transition: all var(--ease);
+  cursor: default;
+}
+.skills__card:hover .skills__tag {
+  border-color: color-mix(in srgb, var(--cat-color) 20%, transparent);
+  color: var(--text-1);
+}
+
+/* Journey */
+.skills__journey {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+  margin-top: 4px;
+}
+
+.skills__journey-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 26px;
+}
+
+.skills__track {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.skills__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 104px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.skills__step-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 1.5px solid var(--border);
+  z-index: 1;
+  transition: all var(--ease);
+}
+.skills__step-dot.done {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+.skills__step-dot.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-dim);
+  animation: blink 1.4s infinite;
+}
+
+.skills__step-label {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.35;
+  max-width: 88px;
+}
+.skills__step-label.done  { color: var(--accent); }
+.skills__step-label.active { color: var(--amber); }
+
+.skills__step-line {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 8px);
+  width: calc(100% - 8px);
+  height: 1px;
+  background: var(--border);
+}
+.skills__step-line.done { background: var(--accent); }
+
+.skills__journey-note {
+  margin-top: 18px;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .skills__grid { grid-template-columns: 1fr; }
+}
